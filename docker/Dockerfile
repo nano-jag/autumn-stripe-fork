@@ -14,8 +14,8 @@ COPY shared/package.json ./shared/package.json
 COPY vite/package.json ./vite/package.json
 COPY scripts/package.json ./scripts/package.json
 
-# Install dependencies
-RUN bun install
+# Install dependencies (skip postinstall scripts to avoid msgpackr-extract issues)
+RUN bun install --ignore-scripts
 
 # Copy rest of the code
 COPY . .
