@@ -75,6 +75,7 @@ export const createHonoApp = () => {
 	app.get("/", handleHealthCheck);
 	app.get("/railway-debug", (c) => {
 		return c.json({
+			railwayRegion: process.env.RAILWAY_REPLICA_REGION,
 			keys: Object.keys(process.env),
 		});
 	});
