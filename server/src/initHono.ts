@@ -85,7 +85,7 @@ export const createHonoApp = () => {
 		await next();
 		c.header(
 			"x-region",
-			process.env.AWS_REGION || process.env.RAILWAY_REPLICA_REGION,
+			process.env.RAILWAY_REPLICA_REGION || process.env.AWS_REGION,
 		);
 	});
 

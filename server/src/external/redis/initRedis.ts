@@ -31,7 +31,7 @@ const railwayRegion = process.env
 	.RAILWAY_REPLICA_REGION as keyof typeof railwayRegionToCacheUrl;
 
 const regionalCacheUrl =
-	regionToCacheUrl[awsRegion] || railwayRegionToCacheUrl[railwayRegion];
+	railwayRegionToCacheUrl[railwayRegion] || regionToCacheUrl[awsRegion];
 
 if (regionalCacheUrl) {
 	console.log(`Using regional cache: ${awsRegion}`);
