@@ -73,11 +73,16 @@ export const createHonoApp = () => {
 	app.use("*", traceMiddleware);
 
 	app.get("/", handleHealthCheck);
+	app.get("/railway-debug", (c) => {
+		return c.json({
+			keys: Object.keys(process.env),
+		});
+	});
 
 	// Add Render region identifier header for load balancer verification
 	app.use("*", async (c, next) => {
 		await next();
-		c.header("x-region", process.env.AWS_REGION);
+		c.header("x-region", process.env.AWS_REGION || process.env.RAILWAY_REGION);
 	});
 
 	// Webhook routes

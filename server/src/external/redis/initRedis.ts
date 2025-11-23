@@ -22,7 +22,8 @@ const regionToCacheUrl: Record<string, string | undefined> = {
 	"us-east-2": process.env.CACHE_URL_US_EAST,
 };
 
-const awsRegion = process.env.AWS_REGION as keyof typeof regionToCacheUrl;
+const awsRegion = (process.env.AWS_REGION ||
+	process.env.RAILWAY_REGION) as keyof typeof regionToCacheUrl;
 const regionalCacheUrl = regionToCacheUrl[awsRegion];
 if (regionalCacheUrl) {
 	console.log(`Using regional cache: ${awsRegion}`);
