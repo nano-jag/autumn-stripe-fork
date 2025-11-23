@@ -22,9 +22,17 @@ const regionToCacheUrl: Record<string, string | undefined> = {
 	"us-east-2": process.env.CACHE_URL_US_EAST,
 };
 
-const awsRegion = (process.env.AWS_REGION ||
-	process.env.RAILWAY_REGION) as keyof typeof regionToCacheUrl;
-const regionalCacheUrl = regionToCacheUrl[awsRegion];
+const railwayRegionToCacheUrl: Record<string, string | undefined> = {
+	"us-east": process.env.CACHE_URL_US_EAST,
+};
+
+const awsRegion = process.env.AWS_REGION as keyof typeof regionToCacheUrl;
+const railwayRegion = process.env
+	.RAILWAY_REPLICA_REGION as keyof typeof railwayRegionToCacheUrl;
+
+const regionalCacheUrl =
+	regionToCacheUrl[awsRegion] || railwayRegionToCacheUrl[railwayRegion];
+
 if (regionalCacheUrl) {
 	console.log(`Using regional cache: ${awsRegion}`);
 }

@@ -82,7 +82,10 @@ export const createHonoApp = () => {
 	// Add Render region identifier header for load balancer verification
 	app.use("*", async (c, next) => {
 		await next();
-		c.header("x-region", process.env.AWS_REGION || process.env.RAILWAY_REGION);
+		c.header(
+			"x-region",
+			process.env.AWS_REGION || process.env.RAILWAY_REPLICA_REGION,
+		);
 	});
 
 	// Webhook routes
