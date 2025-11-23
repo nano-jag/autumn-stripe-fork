@@ -23,7 +23,7 @@ const regionToCacheUrl: Record<string, string | undefined> = {
 };
 
 const railwayRegionToCacheUrl: Record<string, string | undefined> = {
-	"us-east4-eqdc4a": process.env.CACHE_URL_US_EAST,
+	"us-east4-eqdc4a": process.env.CACHE_URL_US_EAST_1,
 };
 
 const awsRegion = process.env.AWS_REGION as keyof typeof regionToCacheUrl;
