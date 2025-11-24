@@ -10,7 +10,6 @@ import {
 	clearCusEntsFromCache,
 	resetCustomerEntitlement,
 } from "./cronUtils.js";
-import { runProductCron } from "./productCron/runProductCron.js";
 
 const { db, client } = initDrizzle();
 
@@ -62,11 +61,12 @@ export const cronTask = async () => {
 };
 
 const main = async () => {
-	if (process.env.PROXY_CRON === "true") {
-		console.log(`Running proxy cron!`);
+	console.log("CRON DISABLED: ", process.env.DISABLE_CRON);
+	if (process.env.DISABLE_CRON === "true") {
+		console.log(`Cron disabled!`);
 		return;
 	}
-	await Promise.all([cronTask(), runProductCron()]);
+	// await Promise.all([cronTask(), runProductCron()]);
 };
 
 new CronJob(
