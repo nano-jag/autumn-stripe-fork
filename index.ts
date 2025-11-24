@@ -1,7 +1,8 @@
 // Vercel Express entry point - uses native Express framework detection
 import "dotenv/config";
-import { initInfisical } from "../server/src/external/infisical/initInfisical.js";
-import { init } from "../server/src/init.js";
+import express from "express"; // Required for Vercel's Express detection
+import { initInfisical } from "./server/src/external/infisical/initInfisical.js";
+import { init } from "./server/src/init.js";
 
 // Load Infisical secrets
 await initInfisical();
