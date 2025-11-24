@@ -24,6 +24,7 @@ export const ADMIN_USER_IDs = [
 
 export const dashboardOrigins = [
 	"http://localhost:3000",
+	"http://localhost:3001",
 	"https://app.useautumn.com",
 	"https://staging.useautumn.com",
 	process.env.CLIENT_URL!,
