@@ -85,6 +85,8 @@ jobs:
           docker buildx build \
             --platform linux/amd64 \
             --push \
+            --provenance=false \
+            --sbom=false \
             --cache-from type=registry,ref=${ECR_REGISTRY}/${ECR_REPOSITORY}:${IMAGE_TAG_BRANCH} \
             --cache-to type=inline \
             --tag ${TAGS//,/ --tag } \
