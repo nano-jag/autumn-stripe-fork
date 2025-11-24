@@ -6,15 +6,12 @@ if (process.env.NODE_ENV !== "development") {
 	await import("./sentry.js");
 }
 
-import cluster from "node:cluster";
-import http from "node:http";
-import os from "node:os";
 import { AppEnv } from "@autumn/shared";
 import { context, trace } from "@opentelemetry/api";
 import { toNodeHandler } from "better-auth/node";
 import cors from "cors";
 import express from "express";
-import { client, db } from "./db/initDrizzle.js";
+import { db } from "./db/initDrizzle.js";
 import { ClickHouseManager } from "./external/clickhouse/ClickHouseManager.js";
 import { logger } from "./external/logtail/logtailUtils.js";
 import webhooksRouter from "./external/webhooks/webhooksRouter.js";
@@ -30,11 +27,8 @@ const tracer = trace.getTracer("express");
 checkEnvVars();
 // subscribeToOrgUpdates({ db });
 
-const init = async () => {
+export const init = async () => {
 	const app = express();
-	const server = http.createServer(app);
-	server.keepAliveTimeout = 120000; // 120 seconds
-	server.headersTimeout = 120000; // 120 seconds should be >= keepAliveTimeout
 
 	app.use(redirectToHono());
 
@@ -204,74 +198,5 @@ const init = async () => {
 	app.use(mainRouter);
 	app.use("/v1", apiRouter);
 
-	const PORT = process.env.SERVER_PORT
-		? Number.parseInt(process.env.SERVER_PORT)
-		: 8080;
-
-	// Bind to 0.0.0.0 for AWS ECS/Docker containers
-	server.listen(PORT, () => {
-		console.log(`Server running on port ${PORT}`);
-	});
+	return app;
 };
-
-if (process.env.NODE_ENV === "development") {
-	init();
-	registerShutdownHandlers();
-} else {
-	const numCPUs = os.cpus().length;
-
-	if (cluster.isPrimary) {
-		console.log(`Master ${process.pid} is running`);
-		console.log("Number of CPUs", numCPUs);
-
-		const numWorkers = 2;
-
-		for (let i = 0; i < numWorkers; i++) {
-			cluster.fork();
-		}
-
-		cluster.on("exit", (worker, _code, _signal) => {
-			logger.error(`WORKER DIED: ${worker.process.pid}`);
-			cluster.fork();
-		});
-	} else {
-		init();
-		registerShutdownHandlers();
-	}
-}
-
-function registerShutdownHandlers() {
-	process.on("SIGTERM", gracefulShutdown);
-	process.on("SIGINT", gracefulShutdown);
-	// Do NOT use process.on("exit", ...) for async cleanup!
-}
-
-async function gracefulShutdown() {
-	console.log("Shutting down worker, closing DB connections...");
-	try {
-		await client.end();
-		console.log("DB connection closed. Exiting process.");
-		process.exit(0);
-	} catch (err) {
-		console.error("Error closing DB connection:", err);
-		process.exit(1);
-	}
-}
-
-// Close connections gracefully?
-const closeConnections = async () => {
-	console.log("Closing connections");
-	await client.end();
-};
-
-process.on("SIGTERM", async () => {
-	console.log("SIGTERM received, shutting down gracefully");
-	await closeConnections();
-	process.exit(0);
-});
-
-process.on("SIGINT", async () => {
-	console.log("SIGINT received, shutting down gracefully");
-	await closeConnections();
-	process.exit(0);
-});
