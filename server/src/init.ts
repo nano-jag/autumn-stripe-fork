@@ -27,8 +27,7 @@ const tracer = trace.getTracer("express");
 checkEnvVars();
 // subscribeToOrgUpdates({ db });
 
-export const init = async () => {
-	const app = express();
+export const init = async ({ app }: { app: express.Application }) => {
 
 	app.use(redirectToHono());
 

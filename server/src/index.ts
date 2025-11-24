@@ -15,9 +15,11 @@ if (cluster.isPrimary) {
 const { client } = await import("./db/initDrizzle.js");
 const { logger } = await import("./external/logtail/logtailUtils.js");
 const { init } = await import("./init.js");
+const express = await import("express");
 
 const startServer = async () => {
-	const app = await init();
+	const app = express.default();
+	await init({ app });
 	const server = http.createServer(app);
 	server.keepAliveTimeout = 120000; // 120 seconds
 	server.headersTimeout = 120000; // 120 seconds should be >= keepAliveTimeout
