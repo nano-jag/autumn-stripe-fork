@@ -1,0 +1,17 @@
+{
+	"extends": "../server/tsconfig.json",
+	"compilerOptions": {
+		"rootDir": "..",
+		"baseUrl": "..",
+		"paths": {
+			"@/*": ["./server/src/*"],
+			"@shared/*": ["./shared/*"],
+			"@autumn/shared": ["./shared/index.ts"],
+			"@autumn/shared/*": ["./shared/*"],
+			"@api/*": ["./shared/api/*"],
+			"@models/*": ["./shared/models/*"],
+			"@utils/*": ["./shared/utils/*"]
+		}
+	},
+	"include": [".", "../server/src", "../shared"]
+}
