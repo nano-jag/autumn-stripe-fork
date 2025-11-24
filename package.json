@@ -31,7 +31,8 @@
 		"replicate": "bun scripts/db/replicate.ts",
 		"db:push": " bun -F @autumn/shared db:push",
 		"db:generate": "bun -F @autumn/shared db:generate",
-		"db:migrate": " bun -F @autumn/shared db:migrate"
+		"db:migrate": " bun -F @autumn/shared db:migrate",
+		"build": "bun build server.ts --outdir .out --target bun"
 	},
 	"dependencies": {
 		"@wooorm/starry-night": "^3.8.0",
