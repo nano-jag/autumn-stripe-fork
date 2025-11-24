@@ -64,6 +64,7 @@
 		"@upstash/ratelimit": "^2.0.7",
 		"@upstash/redis": "^1.35.6",
 		"@vercel/sdk": "^1.17.0",
+		"@whatwg-node/server": "^0.10.17",
 		"ai": "^4.3.10",
 		"autumn-js": "^0.1.8",
 		"axios": "^1.8.3",
