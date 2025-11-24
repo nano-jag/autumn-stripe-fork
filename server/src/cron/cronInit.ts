@@ -62,6 +62,10 @@ export const cronTask = async () => {
 };
 
 const main = async () => {
+	if (process.env.PROXY_CRON === "true") {
+		console.log(`Running proxy cron!`);
+		return;
+	}
 	await Promise.all([cronTask(), runProductCron()]);
 };
 
