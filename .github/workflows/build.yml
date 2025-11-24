@@ -85,6 +85,11 @@ jobs:
           docker buildx build \
             --platform linux/amd64 \
             --push \
+            --label "git.commit.sha=${{ github.sha }}" \
+            --label "git.commit.message=${{ github.event.head_commit.message }}" \
+            --label "git.commit.author=${{ github.event.head_commit.author.name }}" \
+            --label "git.branch=${{ github.ref_name }}" \
+            --label "git.repo=${{ github.repository }}" \
             --cache-from type=registry,ref=${ECR_REGISTRY}/${ECR_REPOSITORY}:buildcache \
             --cache-to type=registry,ref=${ECR_REGISTRY}/${ECR_REPOSITORY}:buildcache,mode=max \
             --tag ${TAGS//,/ --tag } \
