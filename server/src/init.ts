@@ -41,6 +41,7 @@ const init = async () => {
 	// Check if this blocks API calls...
 	const allowedOrigins = [
 		"http://localhost:3000",
+		"http://localhost:3001",
 		"http://localhost:5173",
 		"http://localhost:5174",
 		"https://app.useautumn.com",
@@ -208,7 +209,7 @@ const init = async () => {
 		: 8080;
 
 	// Bind to 0.0.0.0 for AWS ECS/Docker containers
-	server.listen(PORT, "0.0.0.0", () => {
+	server.listen(PORT, () => {
 		console.log(`Server running on port ${PORT}`);
 	});
 };
