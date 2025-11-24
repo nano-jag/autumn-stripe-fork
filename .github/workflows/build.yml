@@ -14,7 +14,7 @@ on:
         default: 'manual'
 
 env:
-  AWS_REGION: us-east-1  # Change to your AWS region
+  AWS_REGION: us-west-2  # Change to your AWS region
   ECR_REPOSITORY: autumn  # Change to your ECR repository name
 
 jobs:
