@@ -1,7 +1,7 @@
 // Vercel serverless function entry point
 import "dotenv/config";
-import { initInfisical } from "./server/src/external/infisical/initInfisical.js";
-import { init } from "./server/src/init.js";
+import { initInfisical } from "../server/src/external/infisical/initInfisical.js";
+import { init } from "../server/src/init.js";
 
 // Load Infisical secrets
 await initInfisical();
