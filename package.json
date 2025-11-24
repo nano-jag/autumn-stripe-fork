@@ -32,7 +32,7 @@
 		"db:push": " bun -F @autumn/shared db:push",
 		"db:generate": "bun -F @autumn/shared db:generate",
 		"db:migrate": " bun -F @autumn/shared db:migrate",
-		"build": "cd shared && bunx tsgo && cd .. && cp -r server/src/_luaScripts/* api/"
+		"build": "cd shared && bunx tsgo"
 	},
 	"dependencies": {
 		"@whatwg-node/server": "^0.10.17",

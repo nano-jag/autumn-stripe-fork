@@ -6,6 +6,10 @@
 		"paths": {
 			"@/*": ["./server/src/*"],
 			"@shared/*": ["./shared/*"],
+			"@emails/*": ["./server/emails/*"],
+			"@scripts/*": ["./server/scripts/*"],
+			"@lua/*": ["./server/src/_luaScripts/*"],
+			"@tests/*": ["./server/tests/*"],
 			"@autumn/shared": ["./shared/index.ts"],
 			"@autumn/shared/*": ["./shared/*"],
 			"@api/*": ["./shared/api/*"],
@@ -13,5 +17,5 @@
 			"@utils/*": ["./shared/utils/*"]
 		}
 	},
-	"include": [".", "../server/src", "../shared"]
+	"include": [".", "../server/src", "../shared", "../server/emails"]
 }
