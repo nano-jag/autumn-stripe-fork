@@ -67,19 +67,9 @@ jobs:
           IMAGE_TAG_SHA: ${{ steps.meta.outputs.sha }}
           IMAGE_TAG_BRANCH: ${{ steps.meta.outputs.branch }}
         run: |
-          # Build image tags
-          TAGS="${ECR_REGISTRY}/${ECR_REPOSITORY}:${IMAGE_TAG_SHA}"
-          TAGS="${TAGS},${ECR_REGISTRY}/${ECR_REPOSITORY}:${IMAGE_TAG_BRANCH}"
-          
-          # Add 'latest' tag for main/master branches
-          if [[ "${{ github.ref }}" == "refs/heads/main" ]] || [[ "${{ github.ref }}" == "refs/heads/master" ]]; then
-            TAGS="${TAGS},${ECR_REGISTRY}/${ECR_REPOSITORY}:latest"
-          fi
-          
-          # Add custom tag if provided
-          if [ -n "${{ steps.meta.outputs.custom_tag }}" ]; then
-            TAGS="${TAGS},${ECR_REGISTRY}/${ECR_REPOSITORY}:${{ steps.meta.outputs.custom_tag }}"
-          fi
+          # Build single combined tag: branch-sha
+          COMBINED_TAG="${IMAGE_TAG_BRANCH}-${IMAGE_TAG_SHA}"
+          TAGS="${ECR_REGISTRY}/${ECR_REPOSITORY}:${COMBINED_TAG}"
           
           # Build and push
           docker buildx build \
@@ -96,15 +86,10 @@ jobs:
       - name: Output image details
         env:
           ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          IMAGE_TAG_SHA: ${{ steps.meta.outputs.sha }}
+          IMAGE_TAG_BRANCH: ${{ steps.meta.outputs.branch }}
         run: |
+          COMBINED_TAG="${IMAGE_TAG_BRANCH}-${IMAGE_TAG_SHA}"
           echo "✅ Image pushed successfully!"
           echo "📦 Repository: ${ECR_REGISTRY}/${ECR_REPOSITORY}"
-          echo "🏷️  Tags:"
-          echo "   - ${{ steps.meta.outputs.sha }}"
-          echo "   - ${{ steps.meta.outputs.branch }}"
-          if [[ "${{ github.ref }}" == "refs/heads/main" ]] || [[ "${{ github.ref }}" == "refs/heads/master" ]]; then
-            echo "   - latest"
-          fi
-          if [ -n "${{ steps.meta.outputs.custom_tag }}" ]; then
-            echo "   - ${{ steps.meta.outputs.custom_tag }}"
-          fi
+          echo "🏷️  Tag: ${COMBINED_TAG}"
