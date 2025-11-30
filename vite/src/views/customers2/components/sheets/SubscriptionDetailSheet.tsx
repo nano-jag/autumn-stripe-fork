@@ -1,9 +1,8 @@
 import {
 	CusProductStatus,
-	type Entity,
-	featureToOptions,
+	type Entity, featureToOptions,
 	isTrialing,
-	UsageModel,
+	UsageModel
 } from "@autumn/shared";
 import {
 	ArrowSquareOutIcon,
@@ -39,9 +38,9 @@ import { getStripeSubLink } from "@/utils/linkUtils";
 import { useCusQuery } from "@/views/customers/customer/hooks/useCusQuery";
 import { BasePriceDisplay } from "@/views/products/plan/components/plan-card/BasePriceDisplay";
 import { PlanFeatureRow } from "@/views/products/plan/components/plan-card/PlanFeatureRow";
-import { useFeaturesQuery } from "../../../../hooks/queries/useFeaturesQuery";
 import { CustomerProductsStatus } from "../table/customer-products/CustomerProductsStatus";
 import { UpdatePlanButton } from "./UpdatePlanButton";
+import { useFeaturesQuery } from "../../../../hooks/queries/useFeaturesQuery";
 
 export function SubscriptionDetailSheet() {
 	const { customer } = useCusQuery();
@@ -93,8 +92,6 @@ export function SubscriptionDetailSheet() {
 			e.internal_id === cusProduct.internal_entity_id ||
 			e.id === cusProduct.entity_id,
 	);
-
-	const isScheduled = cusProduct.status === CusProductStatus.Scheduled;
 
 	const formatDate = (timestamp: number | null | undefined) => {
 		if (!timestamp) return "—";
@@ -167,7 +164,7 @@ export function SubscriptionDetailSheet() {
 								<BasePriceDisplay product={productV2} readOnly={true} />
 							</div>
 							<div className="flex gap-2">
-								{hasPrepaidItems && !isExpired && !isScheduled && (
+								{hasPrepaidItems && !isExpired && (
 									<IconButton
 										variant="secondary"
 										onClick={handleUpdateQuantities}
@@ -176,7 +173,7 @@ export function SubscriptionDetailSheet() {
 										Update Quantities
 									</IconButton>
 								)}
-								{!isExpired && !isScheduled && (
+								{!isExpired && (
 									<IconButton
 										variant="primary"
 										onClick={handleEditPlan}
@@ -193,17 +190,11 @@ export function SubscriptionDetailSheet() {
 						{productV2.items.map((item, index) => {
 							if (!item.feature_id) return null;
 
-							const feature = features.find((f) => f.id === item.feature_id);
-							const prepaidOption = featureToOptions({
-								feature,
-								options: cusProduct.options,
-							});
+							const feature = features.find(f => f.id === item.feature_id);
+							const prepaidOption = featureToOptions({ feature, options: cusProduct.options });
 
 							// const prepaidQuantity = prepaidOption ? prepaidOption.quantity / (item.billing_units || 1) : null;
-							const prepaidQuantity =
-								item.usage_model === UsageModel.Prepaid
-									? prepaidOption?.quantity
-									: null;
+							const prepaidQuantity = item.usage_model === UsageModel.Prepaid ? prepaidOption?.quantity : null;
 
 							// // Find prepaid quantity from cusProduct.options
 							// const prepaidOption = cusProduct?.options?.find(

@@ -44,13 +44,7 @@ export const cusEntToPurchasedBalance = ({
 			.mul(billingUnits)
 			.toNumber();
 
-		// Add negative cus ent balance too
-		const { balance } = getCusEntBalance({
-			cusEnt,
-			entityId,
-		});
-
-		return quantityWithBillingUnits + Math.max(0, -balance);
+		return quantityWithBillingUnits;
 	}
 
 	const { balance } = getCusEntBalance({
